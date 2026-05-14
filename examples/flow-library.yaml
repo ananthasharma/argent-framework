@@ -1,0 +1,44 @@
+version: 0.1
+flows:
+  - id: execute_stock_trade
+    name: Execute Stock Trade
+    description: Execute a governed stock trade using the vetted trading workflow.
+    allowed_roles: [trader]
+    approvals: [trade_execution]
+    risk_class: high
+    aliases: [sell shares, buy shares, stock trade, trading order]
+    required_inputs:
+      - name: action
+        type: string
+      - name: ticker
+        type: string
+      - name: quantity
+        type: integer
+      - name: account_id
+        type: string
+    outputs: [trade_confirmation]
+
+  - id: publish_research_note
+    name: Publish Research Note
+    description: Route an analyst-authored research note through review and publication approvals.
+    allowed_roles: [analyst]
+    approvals: [publish_findings]
+    risk_class: medium
+    aliases: [publish findings, external publication, research memo]
+    required_inputs:
+      - name: title
+        type: string
+      - name: summary
+        type: string
+    outputs: [publication_record]
+
+  - id: customer_account_lookup
+    name: Customer Account Lookup
+    description: Retrieve customer account information for intake and service workflows.
+    allowed_roles: [request_handler]
+    risk_class: low
+    aliases: [account lookup, find account, retrieve customer account]
+    required_inputs:
+      - name: customer_id
+        type: string
+    outputs: [account_snapshot]

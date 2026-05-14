@@ -1,0 +1,11 @@
+{
+  "actor_id": "trading_agent",
+  "actor_role": "trader",
+  "request": "Sell 100 shares of GOOG ASAP.",
+  "fields": {
+    "action": "SELL",
+    "ticker": "GOOG",
+    "quantity": 100,
+    "account_id": "74829A"
+  }
+}

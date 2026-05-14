@@ -1,0 +1,3 @@
+{"actor_id":"intake_agent","correlation_id":"corr-001","event_type":"intent_parsed","payload":{"request":"Sell 100 shares of GOOG ASAP."},"timestamp":"2026-05-14T00:00:00+00:00"}
+{"actor_id":"approval_service","correlation_id":"corr-001","event_type":"approval_requested","payload":{"gate_id":"trade_execution","risk_class":"high"},"timestamp":"2026-05-14T00:00:02+00:00"}
+{"actor_id":"execution_engine","correlation_id":"corr-001","event_type":"flow_invoked","payload":{"flow_id":"execute_stock_trade"},"timestamp":"2026-05-14T00:00:05+00:00"}

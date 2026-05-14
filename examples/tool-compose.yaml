@@ -1,0 +1,28 @@
+version: 0.1
+tools:
+  - id: web_search
+    kind: openapi
+    spec: https://example.com/search.openapi.json
+    auth: none
+    rate_limit: { rpm: 60, burst: 10 }
+    dataclass: public
+    description: General web search capability
+
+  - id: market_data_api
+    kind: openapi
+    spec: https://example.com/market.openapi.json
+    auth: oauth2
+    rate_limit: { rpm: 120, concurrent: 5 }
+    dataclass: restricted
+    redact: [account_id, customer_pii]
+    compliance: [sox, gdpr]
+    description: Real-time market data access
+
+  - id: internal_analytics
+    kind: rpc
+    endpoint: analytics.internal.company.com
+    auth: mutual_tls
+    rate_limit: { rpm: 30 }
+    dataclass: confidential
+    requires_approval: true
+    description: Internal business analytics

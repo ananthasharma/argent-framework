@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "argent-framework"
+version = "0.1.0"
+description = "Reference implementation and governance-oriented tooling for the Argent Framework for enterprise AI agents."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "PyYAML>=6.0",
+]
+authors = [
+  { name = "Anantha Sharma" }
+]
+keywords = [
+  "multi-agent systems",
+  "enterprise AI",
+  "governance",
+  "process orchestration",
+  "AI agents",
+  "human-agent teaming",
+  "policy enforcement"
+]
+license = { text = "MIT" }
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence"
+]
+
+[project.scripts]
+argent = "argent.cli:main"
+
+[project.urls]
+Repository = "https://github.com/ananthasharma/argent-framework"
+Documentation = "https://github.com/ananthasharma/argent-framework/tree/main/docs"
+Issues = "https://github.com/ananthasharma/argent-framework/issues"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

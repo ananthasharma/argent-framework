@@ -1,0 +1,55 @@
+version: 0.1
+agents:
+  - id: intake_agent
+    role: request_handler
+    tools: [web_search]
+    policies: [default_budget, intake_policy]
+    max_concurrent: 10
+    description: Handles initial user requests
+
+  - id: research_agent
+    role: analyst
+    tools: [web_search, internal_analytics]
+    policies: [default_budget, research_policy]
+    max_concurrent: 3
+    description: Performs detailed research and analysis
+
+  - id: trading_agent
+    role: trader
+    tools: [market_data_api]
+    policies: [trading_budget, trading_policy]
+    max_concurrent: 1
+    segregation_constraints: [cannot_approve_own_trades]
+    description: Executes trading operations
+
+policies:
+  default_budget:
+    agency_budget: { max_hops: 3, timeout: 300 }
+
+  intake_policy:
+    audit_level: full
+    data_retention: 30_days
+
+  trading_budget:
+    agency_budget: { max_hops: 1, timeout: 60 }
+
+  trading_policy:
+    approvals: [trade_execution, large_positions]
+    segregation_of_duties: strict
+    audit_level: full
+
+  research_policy:
+    approvals: [publish_findings]
+    data_retention: 90_days
+
+approvals:
+  gates:
+    - id: publish_findings
+      requires: human
+      risk_class: medium
+    - id: trade_execution
+      requires: human+supervisor
+      risk_class: high
+    - id: large_positions
+      requires: human+risk_officer
+      risk_class: high
